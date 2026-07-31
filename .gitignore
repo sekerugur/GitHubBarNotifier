@@ -1,0 +1,47 @@
+# ---- Swift Package Manager ----
+# Build intermediates and the raw executable (`swift build` output).
+.build/
+# Xcode/SwiftPM per-user state, created if the package is ever opened in Xcode.
+.swiftpm/
+
+# Package.resolved is deliberately NOT ignored. This package is an application,
+# not a library, so pinning exact dependency versions is what you want in the
+# repo. (There are no dependencies today, so the file doesn't exist yet.)
+
+# ---- Makefile output ----
+# The assembled .app bundle. Fully derived from `make bundle`.
+build/
+
+# ---- Xcode ----
+DerivedData/
+*.xcodeproj/
+*.xcworkspace/
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+
+# ---- macOS ----
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+._*
+
+# ---- Editors ----
+.vscode/
+.idea/
+*.swp
+*~
+
+# ---- Local secrets ----
+# Nothing in this repo holds credentials today: the GitHub token lives in the
+# macOS Keychain (KeychainService), mute rules and app state live in
+# ~/Library/Application Support and UserDefaults, and the OAuth client ID in
+# GitHubOAuthService is public by design — Device Flow has no client secret.
+# These patterns are here so that stays true.
+*.pem
+*.p12
+*.key
+.env
+.env.*
+secrets.json
